@@ -8,9 +8,11 @@ import { INTRO_START_SCRIPT } from '@/components/skills/intro'
 
 // The AnyForm brand typeface and its mono companion (OFL; licences beside the files in ./fonts).
 // The file here is cut down to what the site sets type in: weights 300 to 700 and the optical
-// size axis, with width, grade, roundness and slant fixed at their defaults (it's a twelfth the
-// size of the full font, with every glyph kept). To use another axis or weight, re-cut it from
-// the full font with fontTools' varLib.instancer.
+// size axis, with width, grade, roundness and slant fixed at their defaults, and the glyphs cut to
+// Google Fonts' "latin" range (Basic Latin, Latin-1, general punctuation, a few symbols). A
+// character outside that range, such as ő or ł, falls back to the system font. To use another
+// axis or weight, re-cut it from the full font with fontTools' varLib.instancer; to widen the
+// character range, re-run pyftsubset on that cut with more --unicodes.
 const flex = localFont({
   src: './fonts/GoogleSansFlex.woff2',
   variable: '--font-flex',
