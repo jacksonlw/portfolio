@@ -7,7 +7,8 @@ AnyForm brand tokens (`src/styles/`, ported from `~/af-approvals/web`).
 - `pnpm build`, `pnpm lint`, `pnpm typecheck`
 
 Content lives in `src/content/profile.ts` (the profile, the source of truth for pages and the
-machine-readable outputs) and `src/content/stories/*.md` (one file per Story). Only real facts go in there; anything not yet written is `null`.
+machine-readable outputs) and `src/content/stories/*.md` (one file per Story). Only real facts go
+in either; a profile field not yet written is `null`.
 
 ## Notes
 
