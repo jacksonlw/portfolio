@@ -37,7 +37,7 @@ export function stories(): Record<string, Story> {
 const abs = (path: string) => new URL(path, PROFILE.url).toString()
 
 /** The About's light markup with its site links made absolute, for the Markdown views. */
-const mdAbs = (text: string) =>
+export const mdAbs = (text: string) =>
   text.replace(/\]\((\/[^)]*)\)/g, (_, path: string) => `](${abs(path)})`)
 
 const STATUS_LABEL: Record<NonNullable<Project['status']>, string> = {
