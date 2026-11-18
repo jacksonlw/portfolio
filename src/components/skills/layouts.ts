@@ -69,6 +69,3 @@ export const LAYOUT: Layout = {
     tedx: { r: 350, deg: 60, size: 'sm' }
   }
 }
-
-/** Projects left off the constellation (they stay in the content and the machine-readable views). */
-export const OFF_BOARD: string[] = []
