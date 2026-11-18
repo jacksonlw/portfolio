@@ -13,7 +13,8 @@ Node 26 (`engines`) and pnpm 12.8.1 (`packageManager`).
 - `pnpm dev`: run locally on port 3000
 - `pnpm build`: production build (`next build`, which also typechecks)
 - `pnpm lint`: ESLint (Next core-web-vitals and TypeScript configs, `eslint.config.mjs`)
-- `pnpm typecheck`: `tsc --noEmit`
+- `pnpm typecheck`: `tsc --noEmit`. It needs `next-env.d.ts`, which is gitignored and written by
+  `pnpm build` or `pnpm dev`, so in a fresh worktree run the build first.
 - `pnpm test`: unit tests in `tests/*.test.ts` with Node's own runner (`node --test`, type
   stripping, and `tests/register.mjs` for the `@/` alias and extensionless imports). No test
   framework is installed; they cover the Story parser and the agent views.
