@@ -504,8 +504,18 @@ export const bubbleWhen = (b: { dates: DateRange | null }) => {
 }
 
 const MONTHS = [
-  'january', 'february', 'march', 'april', 'may', 'june',
-  'july', 'august', 'september', 'october', 'november', 'december'
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december'
 ]
 
 /** A date as a number that sorts by time: "June 2025" → 2025.05, "2019" → 2019. */
@@ -513,7 +523,8 @@ const when = (d: string) => {
   const [m, y] = d.trim().split(/\s+/)
   if (!y) return Number(m)
   const i = MONTHS.indexOf(m.toLowerCase())
-  if (i < 0 || Number.isNaN(Number(y))) throw new Error(`Can't read the date "${d}"`)
+  if (i < 0 || Number.isNaN(Number(y)))
+    throw new Error(`Can't read the date "${d}"`)
   return Number(y) + i / 100
 }
 
@@ -535,7 +546,9 @@ export function newestFirst(
 }
 
 /** Every bubble's slug, newest first: the column's order down the page. */
-export const BUBBLE_ORDER = [...PROJECTS, ...WORK].sort(newestFirst).map((b) => b.slug)
+export const BUBBLE_ORDER = [...PROJECTS, ...WORK]
+  .sort(newestFirst)
+  .map((b) => b.slug)
 
 export const formatDates = (d: DateRange) =>
   d.label ?? `${d.start} – ${d.end ?? 'Present'}`

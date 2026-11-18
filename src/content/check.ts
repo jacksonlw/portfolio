@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { DRAWINGS } from '@/components/illustrations/drawings'
-import { LAYOUT, OFF_BOARD } from '@/components/skills/layouts'
+import { LAYOUT } from '@/components/skills/layouts'
 import { PROJECTS, WORK } from './profile'
 import { loadStories } from './stories'
 
@@ -12,19 +12,30 @@ import { loadStories } from './stories'
  */
 
 /** What's missing for the bubbles to show as written, one line each. Empty when all is there. */
-export function contentProblems(publicDir = path.join(process.cwd(), 'public')): string[] {
+export function contentProblems(
+  publicDir = path.join(process.cwd(), 'public')
+): string[] {
   const problems: string[] = []
   const slugs = [...PROJECTS, ...WORK].map((b) => b.slug)
   for (const slug of slugs) {
-    if (!OFF_BOARD.includes(slug) && !(slug in LAYOUT.bubbles))
-      problems.push(`${slug}: no spot in LAYOUT.bubbles (src/components/skills/layouts.ts)`)
+    if (!(slug in LAYOUT.bubbles))
+      problems.push(
+        `${slug}: no spot in LAYOUT.bubbles (src/components/skills/layouts.ts)`
+      )
     if (!(slug in DRAWINGS))
-      problems.push(`${slug}: no drawing in DRAWINGS (src/components/illustrations/drawings.ts)`)
+      problems.push(
+        `${slug}: no drawing in DRAWINGS (src/components/illustrations/drawings.ts)`
+      )
   }
   for (const [slug, story] of Object.entries(loadStories(slugs)))
     for (const g of story.gallery)
       for (const file of [g.src, g.poster])
-        if (file && !/^https?:/.test(file) && !existsSync(path.join(publicDir, file)))
+        // Only the build reads these, so Turbopack needn't trace public/ into the server.
+        if (
+          file &&
+          !/^https?:/.test(file) &&
+          !existsSync(path.join(/*turbopackIgnore: true*/ publicDir, file))
+        )
           problems.push(`stories/${slug}.md: ${file} isn't in public/`)
   return problems
 }
