@@ -40,7 +40,6 @@ The gate a change must pass is `bash .waltz/check`: build, then lint, then typec
 
 - Icons are Phosphor, imported from `@phosphor-icons/react/ssr` (lint enforces it).
 - Illustrations, never logos, fill bubbles and satellites.
-- Project pages are switched off with `PROJECT_PAGES_ENABLED` in `src/content/profile.ts`.
 
 ## Agent skills
 
