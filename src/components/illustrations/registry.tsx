@@ -32,6 +32,3 @@ export function Illustration({
     />
   )
 }
-
-export const hasIllustration = (name: string | null) =>
-  !!name && name in DRAWINGS

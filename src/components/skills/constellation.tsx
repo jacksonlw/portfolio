@@ -52,7 +52,7 @@ import { ACCENT_BG, ACCENT_STROKE, ACCENT_TEXT } from '@/lib/accent'
 import { cn } from '@/lib/cn'
 import { discAccent } from './disc'
 import { coreTimeAt, INTRO, INTRO_CAP, type Intro } from './intro'
-import { LAYOUT, OFF_BOARD, type Layout } from './layouts'
+import { LAYOUT, type Layout } from './layouts'
 import {
   AREAS,
   SPARK_TONES,
@@ -1746,9 +1746,7 @@ export function Constellation({
     () =>
       placeBubbles(layout, [
         ...work.map((w) => ({ ...w, kind: 'work' as const })),
-        ...projects
-          .filter((p) => !OFF_BOARD.includes(p.slug))
-          .map((p) => ({ ...p, kind: 'project' as const }))
+        ...projects.map((p) => ({ ...p, kind: 'project' as const }))
       ]),
     [layout, projects, work]
   )
