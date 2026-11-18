@@ -1,0 +1,36 @@
+# Jackson Lawrence
+
+> Jackson Lawrence is a software engineer in San Francisco who builds AI agents and full-stack apps. He’s working on AnyForm, The Cratest and Waltz.
+
+Everything on this site comes from one content file, so these views and the HTML pages say the same thing.
+
+## Profile
+
+- [Full profile](https://jlawrence.io/llms-full.txt): about, experience, education, skills and every project in one Markdown file
+- [Structured profile](https://jlawrence.io/profile.json): the same content as JSON
+- [Resume](https://jlawrence.io/resume.pdf): PDF
+
+## Projects
+
+- [AnyForm](https://jlawrence.io/projects/anyform.md): AnyForm shows you where people get stuck in your app. It records every visit and finds the trouble spots for you, and it can send AI users through the app before real ones arrive.
+- [The Cratest](https://jlawrence.io/projects/cratest.md): A Letterboxd for music. It’s an iPhone app where you rate songs and albums, keep them in your Crate and see what your friends think, with four daily music games to come back for.
+- [Waltz](https://jlawrence.io/projects/waltz.md): A desktop app that runs a team of coding agents for you. The agents do the work and decide how, and you set the why. It has landed about 60 changes to its own code.
+- [KoiStream](https://jlawrence.io/projects/koistream.md): A livestream platform that kept my high school’s community meetings going through COVID. Each weekly broadcast reached 300 to 500 viewers, essentially the whole school.
+- [TEDx Design Tech](https://jlawrence.io/projects/tedx.md): A ticketing site built for my high school’s TEDx event, with a seat map of the 360-seat hall for buyers and a dashboard for the organizers.
+- [Branch](https://jlawrence.io/projects/branch.md): A smart school prototype that made a classroom safer in an emergency and easier to run day to day. We presented it at Oracle OpenWorld 2019.
+
+## Work
+
+- [Oracle](https://jlawrence.io/work/oracle.md): I build AI agents that run in production, on a small R&D team. The largest is a workflow builder that handles thousands of Gen AI chats a day.
+- [CareerFoundry](https://jlawrence.io/work/careerfoundry.md): I taught people new to the industry to build full-stack web apps, and got feedback on their projects back to them within 24 hours.
+- [Trailblaze](https://jlawrence.io/work/trailblaze.md): A job app that helped students and young adults land their first jobs. I co-founded it and led the engineering, and it grew past 10,000 users in under a year.
+
+## Press
+
+- [From d.tech to Oracle: Jackson Lawrence and his full-circle journey](https://blogs.oracle.com/socialimpact/from-d-tech-to-oracle-jackson-lawrence-and-his-full-circle-journey): Oracle Social Impact, 2026-09-28
+
+## Contact
+
+- Email: jlawrence1787@gmail.com
+- Code: https://github.com/jacksonlw
+- LinkedIn: https://www.linkedin.com/in/jackson-lawrence

@@ -18,7 +18,7 @@ const DIR = path.join(process.cwd(), 'src/content/stories')
 
 const MEDIA_LINE = /^!\[[^\]]*\]\(#([\w-]+)\)$/
 
-function parseGallery(raw: unknown, slug: string): GalleryItem[] {
+export function parseGallery(raw: unknown, slug: string): GalleryItem[] {
   if (!Array.isArray(raw)) return []
   return raw.map((g: Record<string, unknown>, i) => {
     const src = String(g.src ?? '')
@@ -42,7 +42,7 @@ function parseGallery(raw: unknown, slug: string): GalleryItem[] {
   })
 }
 
-function parseBody(body: string, gallery: GalleryItem[], slug: string) {
+export function parseBody(body: string, gallery: GalleryItem[], slug: string) {
   const sections: StorySection[] = []
   for (const chunk of body.split(/^## /m).slice(1)) {
     const [heading, ...rest] = chunk.split('\n')

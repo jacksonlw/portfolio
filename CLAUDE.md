@@ -7,18 +7,21 @@ before changing anything.
 
 ## Build, lint, test
 
-Node 26 (`engines`) and pnpm 12.8.1 (`packageManager`). There is no test suite.
+Node 26 (`engines`) and pnpm 12.8.1 (`packageManager`). Unit tests run on Node's own test runner (`node:test`), no extra package.
 
 - `pnpm install`: install packages (the lockfile is `pnpm-lock.yaml`)
 - `pnpm dev`: run locally on port 3000
 - `pnpm build`: production build (`next build`, which also typechecks)
 - `pnpm lint`: ESLint (Next core-web-vitals and TypeScript configs, `eslint.config.mjs`)
 - `pnpm typecheck`: `tsc --noEmit`
+- `pnpm test`: unit tests in `tests/*.test.ts` (Story parser, Markdown twin). The `@/` alias
+  resolves through `tests/resolve.mjs`. `UPDATE_SNAPSHOTS=1 pnpm test` accepts a changed
+  `llms.txt` snapshot.
 - `pnpm format`: Prettier (no semicolons, single quotes, no trailing commas, Tailwind class sorting)
 - `pnpm resume`: prints `resume/resume.html` to `public/resume.pdf` with headless Chrome (set
   `CHROME` if Chrome isn't at the macOS default). Not part of the build.
 
-The gate a change must pass is `bash .waltz/check`: build, then lint, then typecheck.
+The gate a change must pass is `bash .waltz/check`: build, then lint, then typecheck, then test.
 
 ## Where things live
 
