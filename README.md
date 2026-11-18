@@ -13,9 +13,8 @@ machine-readable outputs. Only real facts go in there; anything not yet written 
 
 - **Resume:** the source is `resume/resume.html`; `pnpm resume` prints it to `public/resume.pdf`
   with headless Chrome.
-- **Project pages** (`/projects/<slug>` and their `.md` twins) are built but switched off with
-  `PROJECT_PAGES_ENABLED` in `src/content/profile.ts`. Flip it to `true` to publish them again;
-  the constellation links, sitemap and agent views follow the same switch.
+- **Project pages** (`/projects/<slug>` and their `.md` twins) are always built, so each
+  Story opens at its own URL (see `docs/adr/0001`).
 - **The page** is one constellation (`src/components/skills/constellation.tsx`); its vocabulary
   (Me node, satellite, bubble, star, area, illustration, style) is in `GLOSSARY.md`.
 - **Illustrations** fill every bubble and satellite; no logos. They're shape data, one drawing per subject
