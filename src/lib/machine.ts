@@ -19,6 +19,7 @@ import {
   type WorkNode
 } from '@/content/profile'
 import { loadStories } from '@/content/stories'
+import type { Story } from '@/content/types'
 
 /**
  * Every written Story, by bubble slug. Read from disk on each call (they're plain files, not
@@ -30,7 +31,7 @@ export const stories = () =>
 const abs = (path: string) => new URL(path, PROFILE.url).toString()
 
 /** The About's light markup with its site links made absolute, for the Markdown views. */
-const mdAbs = (text: string) =>
+export const mdAbs = (text: string) =>
   text.replace(/\]\((\/[^)]*)\)/g, (_, path: string) => `](${abs(path)})`)
 
 const STATUS_LABEL: Record<NonNullable<Project['status']>, string> = {
@@ -42,9 +43,12 @@ export const statusLabel = (s: Project['status']) =>
   s ? STATUS_LABEL[s] : null
 
 /** One bubble (a project or a job) as Markdown: the facts, then its Story's beats in order. */
-export function bubbleMarkdown(b: Project | WorkNode, level = 1): string {
+export function bubbleMarkdown(
+  b: Project | WorkNode,
+  level = 1,
+  story: Story | undefined = stories()[b.slug]
+): string {
   const h = '#'.repeat(level)
-  const story = stories()[b.slug]
   const lines = [`${h} ${b.title}`, '', b.summary, '']
   const facts = [
     'role' in b && b.role && `- Role: ${b.role}`,

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The gate a change must pass to land: build, lint and typecheck, as the Project runs them
-# (it has no tests). Runs after .waltz/setup, so the packages are already installed.
+# The gate a change must pass to land: build, lint, typecheck and the unit tests, as the
+# Project runs them. Runs after .waltz/setup, so the packages are already installed.
 set -euo pipefail
 
 store="${WALTZ_PACKAGE_STORE:-${TMPDIR:-/tmp}/waltz-store}"
@@ -23,3 +23,4 @@ fi
 "${PNPM[@]}" build
 "${PNPM[@]}" lint
 "${PNPM[@]}" typecheck
+"${PNPM[@]}" test
