@@ -6,12 +6,15 @@ import { fileURLToPath } from 'node:url'
 // Stories are read from <cwd>/src/content/stories, so point cwd at a fixture before loading.
 const root = process.cwd()
 process.chdir(fileURLToPath(new URL('./fixtures/content/', import.meta.url)))
-const { bubbleMarkdown, llmsTxt } = await import('@/lib/machine')
+const { bubbleMarkdown, llmsTxt, stories } = await import('@/lib/machine')
 const { PROJECTS } = await import('@/content/profile')
 process.chdir(root)
 
 test('bubbleMarkdown makes site links absolute and shows a clip by its poster', () => {
-  const md = bubbleMarkdown(PROJECTS.find((p) => p.slug === 'anyform')!)
+  const md = bubbleMarkdown(
+    PROJECTS.find((p) => p.slug === 'anyform')!,
+    stories().anyform
+  )
   assert.match(md, /^# AnyForm\n/)
   assert.match(md, /\n## The beat\n/)
   assert.ok(
