@@ -41,7 +41,7 @@ const story: Story = {
 
 test('bubbleMarkdown writes the facts, then each beat with absolute links and posters', () => {
   const p = PROJECTS[0]
-  const md = bubbleMarkdown(p, 2, story)
+  const md = bubbleMarkdown(p, story, 2)
   assert.ok(md.startsWith(`## ${p.title}\n\n${p.summary}\n\n`))
   assert.match(md, new RegExp(`^- Page: ${PROFILE.url}/`, 'm'))
   assert.ok(
