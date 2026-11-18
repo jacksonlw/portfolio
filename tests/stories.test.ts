@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { parseBody, parseStory } from '../src/content/stories'
+import { parseBody, parseGallery, parseStory } from '../src/content/stories'
 import type { GalleryItem } from '../src/content/types'
 
 const shot: GalleryItem = {
@@ -11,6 +11,22 @@ const shot: GalleryItem = {
   caption: 'A shot',
   frame: 'plain'
 }
+
+test('parseGallery reads kind from the extension, case aside, and is empty with no gallery', () => {
+  const [clip] = parseGallery(
+    [{ id: 'clip', src: '/a/clip.MP4', caption: 'Clip' }],
+    'x'
+  )
+  assert.deepEqual(clip, {
+    id: 'clip',
+    src: '/a/clip.MP4',
+    kind: 'video',
+    poster: null,
+    caption: 'Clip',
+    frame: 'plain'
+  })
+  assert.deepEqual(parseGallery(undefined, 'x'), [])
+})
 
 test('splits beats on ## and paragraphs on blank lines, joining wrapped lines', () => {
   const body = '## First\n\nOne line\nwrapped.\n\nTwo.\n  \n## Second\nThree.\n'

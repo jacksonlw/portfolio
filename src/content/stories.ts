@@ -18,7 +18,8 @@ const DIR = path.join(process.cwd(), 'src/content/stories')
 
 const MEDIA_LINE = /^!\[[^\]]*\]\(#([\w-]+)\)$/
 
-function parseGallery(raw: unknown, slug: string): GalleryItem[] {
+/** A Story's frontmatter gallery, each item's kind read from its file extension. */
+export function parseGallery(raw: unknown, slug: string): GalleryItem[] {
   if (!Array.isArray(raw)) return []
   return raw.map((g: Record<string, unknown>, i) => {
     const src = String(g.src ?? '')
