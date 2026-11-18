@@ -18,6 +18,10 @@ _Avoid_: Profile card, hero, center node
 A small body orbiting the Me node that takes the visitor somewhere: the resume, email, GitHub or a press piece.
 _Avoid_: Link node, CTA, contact button
 
+**Intro**:
+The opening animation that assembles the constellation when the page first loads. The replay button beside the theme switch plays it again.
+_Avoid_: Splash, loader, animation
+
 ### Work and skills
 
 **Bubble**:
@@ -47,3 +51,9 @@ _Avoid_: Icon, badge, mark, logo
 **Style**:
 How every illustration is drawn: the pen's wobble, line weight, fills and colour. One style applies to all illustrations at once.
 _Avoid_: Theme, look
+
+### For agents
+
+**Markdown twin**:
+The plain Markdown version of a Story, at the Story's own address with `.md` on the end, so agents and Jackson's chatbot can read it.
+_Avoid_: Export, raw view

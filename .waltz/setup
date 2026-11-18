@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Prepares a fresh worktree: installs the Project's packages with pnpm, keeping every write
+# inside the worktree, $WALTZ_PACKAGE_STORE or $TMPDIR (nothing in the home directory).
+set -euo pipefail
+
+store="${WALTZ_PACKAGE_STORE:?WALTZ_PACKAGE_STORE is not set}"
+mkdir -p "$store"
+
+# Keep npm, pnpm and corepack caches and state out of the home directory.
+export npm_config_cache="$store/npm-cache"
+export COREPACK_HOME="$store/corepack"
+export XDG_CACHE_HOME="$store/xdg-cache"
+export XDG_DATA_HOME="$store/xdg-data"
+export XDG_STATE_HOME="$store/xdg-state"
+export XDG_CONFIG_HOME="${TMPDIR:-/tmp}/xdg-config"
+export NEXT_TELEMETRY_DISABLED=1
+
+# package.json pins pnpm with "packageManager"; use pnpm on PATH, else fetch it with corepack.
+if command -v pnpm >/dev/null 2>&1; then
+  PNPM=(pnpm)
+elif command -v corepack >/dev/null 2>&1; then
+  export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+  PNPM=(corepack pnpm)
+else
+  PNPM=(npx --yes "pnpm@12.8.1")
+fi
+
+"${PNPM[@]}" install --frozen-lockfile --store-dir "$store/pnpm-store"
