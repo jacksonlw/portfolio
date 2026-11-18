@@ -35,6 +35,10 @@ The gate a change must pass is `bash .waltz/check`: build, then lint, then typec
 - `src/styles/` and `src/app/globals.css`: the brand tokens and the site's theme.
 - `public/stories/<slug>/`: Story screenshots and clips. `scripts/recordings/` makes them; it is
   outside lint and typecheck and needs the other projects running, so leave it alone unless asked.
+- Adding a bubble: its entry in `profile.ts` (the column's order comes from its dates, newest
+  first; `order` breaks a tie), a spot in `layouts.ts` and a drawing in `drawings.ts`.
+  `src/content/check.ts` fails `next build` if any is missing, or if a Story's gallery file isn't
+  under `public/`.
 
 ## Conventions
 

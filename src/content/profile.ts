@@ -358,6 +358,7 @@ export const PROJECTS: Project[] = [
     status: null,
     role: null,
     dates: { start: 'October 2026', end: null },
+    order: 1,
     stack: ['Go', 'Next.js', 'TypeScript', 'PostgreSQL', 'Playwright'],
     links: [],
     highlights: []
@@ -432,6 +433,7 @@ export const PROJECTS: Project[] = [
     status: 'archived',
     role: null,
     dates: { start: '2019', end: '2019', label: '2019' },
+    order: 1,
     stack: [],
     links: [],
     highlights: ['Presented at Oracle OpenWorld 2019']
@@ -500,6 +502,40 @@ export const bubbleWhen = (b: { dates: DateRange | null }) => {
   const end = b.dates.end ? year(b.dates.end) : 'now'
   return start === end ? start : `${start}–${end}`
 }
+
+const MONTHS = [
+  'january', 'february', 'march', 'april', 'may', 'june',
+  'july', 'august', 'september', 'october', 'november', 'december'
+]
+
+/** A date as a number that sorts by time: "June 2025" → 2025.05, "2019" → 2019. */
+const when = (d: string) => {
+  const [m, y] = d.trim().split(/\s+/)
+  if (!y) return Number(m)
+  const i = MONTHS.indexOf(m.toLowerCase())
+  if (i < 0 || Number.isNaN(Number(y))) throw new Error(`Can't read the date "${d}"`)
+  return Number(y) + i / 100
+}
+
+/**
+ * Newest first: what's still going, then by when it ended, then by when it started, then by
+ * `order` for bubbles whose dates are the same. A bubble with no dates goes last.
+ */
+export function newestFirst(
+  a: { dates: DateRange | null; order?: number },
+  b: { dates: DateRange | null; order?: number }
+) {
+  if (!a.dates || !b.dates) return (a.dates ? 0 : 1) - (b.dates ? 0 : 1)
+  const end = (r: DateRange) => (r.end ? when(r.end) : Infinity)
+  return (
+    end(b.dates) - end(a.dates) ||
+    when(b.dates.start) - when(a.dates.start) ||
+    (a.order ?? 0) - (b.order ?? 0)
+  )
+}
+
+/** Every bubble's slug, newest first: the column's order down the page. */
+export const BUBBLE_ORDER = [...PROJECTS, ...WORK].sort(newestFirst).map((b) => b.slug)
 
 export const formatDates = (d: DateRange) =>
   d.label ?? `${d.start} – ${d.end ?? 'Present'}`

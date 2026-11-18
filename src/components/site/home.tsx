@@ -1,3 +1,5 @@
+// Stops the build when a bubble is missing a piece (its spot, its drawing, a Story's file).
+import '@/content/check'
 import { JsonLd } from '@/components/json-ld'
 import { Constellation } from '@/components/skills/constellation'
 import { PROFILE, PROJECTS, SATELLITES, SKILLS, WORK } from '@/content/profile'

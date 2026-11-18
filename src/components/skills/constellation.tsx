@@ -25,6 +25,7 @@ import { Illustration } from '@/components/illustrations/registry'
 import { RichText } from '@/components/site/rich-text'
 import {
   bubbleWhen,
+  BUBBLE_ORDER,
   PROFILE,
   storyPath,
   type Accent,
@@ -3291,20 +3292,11 @@ const Board = memo(function Board({
 
 /* ---------- below lg: the column ---------- */
 
-/** Down the page by time: what Jackson is working on now first, the oldest work last. */
-const ORDER = [
-  'waltz',
-  'anyform',
-  'cratest',
-  'oracle',
-  'trailblaze',
-  'careerfoundry',
-  'koistream',
-  'tedx',
-  'branch'
-]
-const rank = (slug: string) =>
-  ORDER.includes(slug) ? ORDER.indexOf(slug) : ORDER.length
+/** Down the page by time (from each bubble's dates): what Jackson is working on now first. */
+const rank = (slug: string) => {
+  const i = BUBBLE_ORDER.indexOf(slug)
+  return i < 0 ? BUBBLE_ORDER.length : i
+}
 
 type Picked = { kind: 'me' } | { kind: 'star'; name: string }
 
