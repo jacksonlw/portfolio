@@ -1,7 +1,7 @@
 # How Waltz runs agents on the portfolio site.
 
-# The gate a change must pass to land: `pnpm build && pnpm lint && pnpm typecheck` (the Project
-# plus node:test unit tests), run by .waltz/check with telemetry off and caches kept out of the home directory.
+# The gate a change must pass to land: `pnpm build && pnpm lint && pnpm typecheck && pnpm test`,
+# run by .waltz/check with telemetry off and caches kept out of the home directory.
 check = "bash .waltz/check"
 
 # Hosts the setup script needs: the npm registry, for pnpm itself and every package.
@@ -24,4 +24,6 @@ watch = [
   "next.config.ts",
   ".prettierrc",
   "postcss.config.mjs",
+  "tests/register.mjs",
+  "tests/resolve.mjs",
 ]

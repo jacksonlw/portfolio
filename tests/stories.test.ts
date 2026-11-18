@@ -1,86 +1,132 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { parseBody, parseGallery } from '@/content/stories'
+import { parseBody, parseGallery, parseStory } from '../src/content/stories'
+import type { GalleryItem } from '../src/content/types'
 
-const gallery = parseGallery(
-  [
-    {
-      id: 'clip',
-      src: '/a/clip.MP4',
-      poster: '/a/clip.jpg',
-      caption: 'Clip',
-      frame: 'phone'
-    },
-    { id: 'still', src: '/a/still.webp', caption: 'Still' }
-  ],
-  'demo'
-)
+const shot: GalleryItem = {
+  id: 'shot',
+  src: '/stories/x/shot.png',
+  kind: 'image',
+  poster: null,
+  caption: 'A shot',
+  frame: 'plain'
+}
 
-test('parseGallery reads kind, poster and frame', () => {
-  assert.deepEqual(gallery, [
-    {
-      id: 'clip',
-      src: '/a/clip.MP4',
-      kind: 'video',
-      poster: '/a/clip.jpg',
-      caption: 'Clip',
-      frame: 'phone'
-    },
-    {
-      id: 'still',
-      src: '/a/still.webp',
-      kind: 'image',
-      poster: null,
-      caption: 'Still',
-      frame: 'plain'
-    }
-  ])
-  assert.deepEqual(parseGallery(undefined, 'demo'), [])
+test('parseGallery reads kind from the extension, case aside, and is empty with no gallery', () => {
+  const [clip] = parseGallery(
+    [{ id: 'clip', src: '/a/clip.MP4', caption: 'Clip' }],
+    'x'
+  )
+  assert.deepEqual(clip, {
+    id: 'clip',
+    src: '/a/clip.MP4',
+    kind: 'video',
+    poster: null,
+    caption: 'Clip',
+    frame: 'plain'
+  })
+  assert.deepEqual(parseGallery(undefined, 'x'), [])
 })
 
-test('parseGallery throws on a missing field or a bad frame', () => {
-  assert.throws(
-    () => parseGallery([{ id: 'x', src: '/x.png' }], 'demo'),
-    /gallery item 1 needs/
-  )
-  assert.throws(
-    () =>
-      parseGallery(
-        [{ id: 'x', src: '/x.png', caption: 'X', frame: 'tv' }],
-        'demo'
-      ),
-    /x's frame must be phone, browser or plain/
-  )
-})
-
-test('parseBody splits beats, joins paragraph lines and pulls in media', () => {
-  const body = [
-    'ignored preamble',
-    '## First beat',
-    'A **bold**',
-    'line.',
-    '',
-    '![](#clip)',
-    '',
-    '## Second beat ',
-    'Done.',
-    ''
-  ].join('\n')
-  assert.deepEqual(parseBody(body, gallery, 'demo'), [
+test('splits beats on ## and paragraphs on blank lines, joining wrapped lines', () => {
+  const body = '## First\n\nOne line\nwrapped.\n\nTwo.\n  \n## Second\nThree.\n'
+  assert.deepEqual(parseBody(body, [], 'x'), [
     {
-      heading: 'First beat',
+      heading: 'First',
       blocks: [
-        { kind: 'text', text: 'A **bold** line.' },
-        { kind: 'media', id: 'clip' }
+        { kind: 'text', text: 'One line wrapped.' },
+        { kind: 'text', text: 'Two.' }
       ]
     },
-    { heading: 'Second beat', blocks: [{ kind: 'text', text: 'Done.' }] }
+    { heading: 'Second', blocks: [{ kind: 'text', text: 'Three.' }] }
   ])
 })
 
-test('parseBody throws on a media line not in the gallery', () => {
+test('a line of only ![](#id) is a media block', () => {
+  const [s] = parseBody(
+    '## A\n\nBefore.\n\n![alt](#shot)\n\nAfter.',
+    [shot],
+    'x'
+  )
+  assert.deepEqual(s.blocks, [
+    { kind: 'text', text: 'Before.' },
+    { kind: 'media', id: 'shot' },
+    { kind: 'text', text: 'After.' }
+  ])
+})
+
+test('a media line naming an id not in the gallery throws', () => {
   assert.throws(
-    () => parseBody('## Beat\n\n![](#nope)\n', gallery, 'demo'),
-    /#nope\) isn't in its gallery/
+    () => parseBody('## A\n\n![](#missing)', [shot], 'x'),
+    /!\[\]\(#missing\) isn't in its gallery/
+  )
+})
+
+test('text before the first beat is ignored', () => {
+  assert.deepEqual(parseBody('Preamble.\n\n## A\n\nB.', [], 'x'), [
+    { heading: 'A', blocks: [{ kind: 'text', text: 'B.' }] }
+  ])
+})
+
+const FILE = [
+  '---',
+  'gallery:',
+  '  - id: shot',
+  '    src: /stories/x/shot.png',
+  '    caption: A shot',
+  '  - id: clip',
+  '    src: /stories/x/clip.mp4',
+  '    poster: /stories/x/clip.png',
+  '    caption: A clip',
+  '    frame: phone',
+  '---',
+  '## Beat',
+  '',
+  '![](#clip)',
+  ''
+].join('\n')
+
+test('reads the frontmatter gallery and the beats', () => {
+  const story = parseStory(FILE, 'x')
+  assert.deepEqual(
+    story.gallery.map((g) => [g.id, g.kind, g.frame, g.poster]),
+    [
+      ['shot', 'image', 'plain', null],
+      ['clip', 'video', 'phone', '/stories/x/clip.png']
+    ]
+  )
+  assert.deepEqual(story.sections, [
+    { heading: 'Beat', blocks: [{ kind: 'media', id: 'clip' }] }
+  ])
+})
+
+test('a Story saved with CRLF line endings keeps its gallery', () => {
+  assert.deepEqual(
+    parseStory(FILE.replace(/\n/g, '\r\n'), 'x'),
+    parseStory(FILE, 'x')
+  )
+})
+
+test('a file with no frontmatter has an empty gallery', () => {
+  const story = parseStory('## A\n\nB.', 'x')
+  assert.deepEqual(story.gallery, [])
+  assert.equal(story.sections.length, 1)
+})
+
+test('a gallery item missing its caption throws', () => {
+  assert.throws(
+    () => parseStory('---\ngallery:\n  - id: a\n    src: /a.png\n---\n', 'x'),
+    /gallery item 1 needs an id, a src and a caption/
+  )
+})
+
+test('an unknown frame throws', () => {
+  assert.throws(
+    () =>
+      parseStory(
+        '---\ngallery:\n  - id: a\n    src: /a.png\n    caption: c\n    frame: tv\n---\n',
+        'x'
+      ),
+    /frame must be phone, browser or plain/
   )
 })

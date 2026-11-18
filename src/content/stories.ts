@@ -18,6 +18,7 @@ const DIR = path.join(process.cwd(), 'src/content/stories')
 
 const MEDIA_LINE = /^!\[[^\]]*\]\(#([\w-]+)\)$/
 
+/** A Story's frontmatter gallery, each item's kind read from its file extension. */
 export function parseGallery(raw: unknown, slug: string): GalleryItem[] {
   if (!Array.isArray(raw)) return []
   return raw.map((g: Record<string, unknown>, i) => {
@@ -42,6 +43,7 @@ export function parseGallery(raw: unknown, slug: string): GalleryItem[] {
   })
 }
 
+/** A Story's body as its beats: `## ` headings, blank-line paragraphs and media lines. */
 export function parseBody(body: string, gallery: GalleryItem[], slug: string) {
   const sections: StorySection[] = []
   for (const chunk of body.split(/^## /m).slice(1)) {
@@ -68,7 +70,12 @@ export function parseBody(body: string, gallery: GalleryItem[], slug: string) {
 function load(slug: string): Story | null {
   const file = path.join(DIR, `${slug}.md`)
   if (!existsSync(file)) return null
-  const text = readFileSync(file, 'utf8')
+  return parseStory(readFileSync(file, 'utf8'), slug)
+}
+
+/** A whole Story file: its frontmatter gallery, then its beats. CRLF files read the same as LF. */
+export function parseStory(raw: string, slug: string): Story {
+  const text = raw.replace(/\r\n?/g, '\n')
   const front = text.match(/^---\n([\s\S]*?)\n---\n?/)
   const meta = (front ? parse(front[1]) : {}) ?? {}
   const gallery = parseGallery(meta.gallery, slug)
