@@ -1,0 +1,27 @@
+# How Waltz runs agents on the portfolio site.
+
+# The gate a change must pass to land: `pnpm build && pnpm lint && pnpm typecheck` (the Project
+# has no tests), run by .waltz/check with telemetry off and caches kept out of the home directory.
+check = "bash .waltz/check"
+
+# Hosts the setup script needs: the npm registry, for pnpm itself and every package.
+# The fonts are local files (src/app/fonts), so a build fetches nothing.
+allowed_domains = ["registry.npmjs.org"]
+
+# Paths whose change should update the agent docs and this setup.
+watch = [
+  "AGENTS.md",
+  "CLAUDE.md",
+  "GLOSSARY.md",
+  "docs/agents/**",
+  "docs/adr/**",
+  ".waltz/**",
+  "package.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  "tsconfig.json",
+  "eslint.config.mjs",
+  "next.config.ts",
+  ".prettierrc",
+  "postcss.config.mjs",
+]

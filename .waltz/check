@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# The gate a change must pass to land: build, lint and typecheck, as the Project runs them
+# (it has no tests). Runs after .waltz/setup, so the packages are already installed.
+set -euo pipefail
+
+store="${WALTZ_PACKAGE_STORE:-${TMPDIR:-/tmp}/waltz-store}"
+export npm_config_cache="$store/npm-cache"
+export COREPACK_HOME="$store/corepack"
+export XDG_CACHE_HOME="$store/xdg-cache"
+export XDG_CONFIG_HOME="${TMPDIR:-/tmp}/xdg-config"
+# Next.js would otherwise record its telemetry setting in the home directory.
+export NEXT_TELEMETRY_DISABLED=1
+
+if command -v pnpm >/dev/null 2>&1; then
+  PNPM=(pnpm)
+elif command -v corepack >/dev/null 2>&1; then
+  export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+  PNPM=(corepack pnpm)
+else
+  PNPM=(npx --yes "pnpm@12.8.1")
+fi
+
+"${PNPM[@]}" build
+"${PNPM[@]}" lint
+"${PNPM[@]}" typecheck
