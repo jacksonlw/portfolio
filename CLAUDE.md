@@ -27,7 +27,11 @@ The gate a change must pass is `bash .waltz/check`: build, then lint, then typec
 - `src/content/stories/<slug>.md`: each bubble's Story (frontmatter gallery, `## ` beats).
   Every sentence comes from Jackson, his resume or the project's own source.
 - `src/components/skills/`: the constellation (`constellation.tsx`), every position on it
-  (`layouts.ts`) and the intro animation (`intro.ts`).
+  (`layouts.ts`, hand-placed data), its layout math, types and id helpers (`layout.ts`, pure
+  functions), the discs' colours (`disc.ts`) and the intro animation (`intro.ts`).
+  `constellation.tsx` is being split along its seams with no behaviour change. A move counts
+  twice against the ~300-changed-line goal (lines deleted plus lines added), so cut each split
+  to about 150 moved lines.
 - `src/components/illustrations/`: the drawings (`drawings.ts`) and their one style (`render.tsx`).
 - `src/components/story/story-panel.tsx`: the Story panel that opens over the constellation.
 - `src/app/`: routes, including the agent views (`llms.txt`, `llms-full.txt`, `profile.json`,
