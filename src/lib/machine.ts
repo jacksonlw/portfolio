@@ -19,13 +19,20 @@ import {
   type WorkNode
 } from '@/content/profile'
 import { loadStories } from '@/content/stories'
+import type { Story } from '@/content/types'
+
+let cached: Record<string, Story> | undefined
 
 /**
- * Every written Story, by bubble slug. Read from disk on each call (they're plain files, not
- * modules), so an edit shows up without restarting the dev server; pages are static in production.
+ * Every written Story, by bubble slug. In development they're read from disk on each call (they're
+ * plain files, not modules), so an edit shows up without restarting the dev server; otherwise
+ * they're read and parsed once and kept.
  */
-export const stories = () =>
-  loadStories([...PROJECTS, ...WORK].map((b) => b.slug))
+export function stories(): Record<string, Story> {
+  if (process.env.NODE_ENV === 'development')
+    return loadStories([...PROJECTS, ...WORK].map((b) => b.slug))
+  return (cached ??= loadStories([...PROJECTS, ...WORK].map((b) => b.slug)))
+}
 
 const abs = (path: string) => new URL(path, PROFILE.url).toString()
 
@@ -41,10 +48,16 @@ const STATUS_LABEL: Record<NonNullable<Project['status']>, string> = {
 export const statusLabel = (s: Project['status']) =>
   s ? STATUS_LABEL[s] : null
 
-/** One bubble (a project or a job) as Markdown: the facts, then its Story's beats in order. */
-export function bubbleMarkdown(b: Project | WorkNode, level = 1): string {
+/**
+ * One bubble (a project or a job) as Markdown: the facts, then its Story's beats in order. The
+ * caller loads the Story, so a page of many bubbles reads each file once.
+ */
+export function bubbleMarkdown(
+  b: Project | WorkNode,
+  story: Story | undefined,
+  level = 1
+): string {
   const h = '#'.repeat(level)
-  const story = stories()[b.slug]
   const lines = [`${h} ${b.title}`, '', b.summary, '']
   const facts = [
     'role' in b && b.role && `- Role: ${b.role}`,
@@ -179,11 +192,12 @@ export function llmsFullTxt(): string {
     out.push('')
   }
 
+  const written = stories()
   out.push('## Projects', '')
-  for (const p of PROJECTS) out.push(bubbleMarkdown(p, 3))
+  for (const p of PROJECTS) out.push(bubbleMarkdown(p, written[p.slug], 3))
 
   out.push('## Work', '')
-  for (const w of WORK) out.push(bubbleMarkdown(w, 3))
+  for (const w of WORK) out.push(bubbleMarkdown(w, written[w.slug], 3))
 
   return out.join('\n').trimEnd() + '\n'
 }
