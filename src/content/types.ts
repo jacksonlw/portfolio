@@ -58,6 +58,11 @@ export type Project = {
   status: 'live' | 'archived' | null
   role: string | null
   dates: DateRange | null
+  /**
+   * Breaks a tie in the newest-first order (bubbles whose dates are the same): lower comes first.
+   * Leave it out (0) unless two bubbles share their dates.
+   */
+  order?: number
   stack: string[]
   links: Link[]
   /** Short, factual points (from the resume or Jackson), shown in the facts box. */
@@ -101,6 +106,8 @@ export type WorkNode = {
   tagline: string
   /** When the role ran, from the resume. */
   dates: DateRange
+  /** Breaks a tie in the newest-first order, as on a Project. */
+  order?: number
   /** The role, as the Story's recap shows it. */
   role: string
   summary: string
