@@ -38,6 +38,7 @@ The gate a change must pass is `bash .waltz/check`: build, then lint, then typec
   to about 150 moved lines.
 - `src/components/illustrations/`: the drawings (`drawings.ts`) and their one style (`render.tsx`).
 - `src/components/story/story-panel.tsx`: the Story panel that opens over the constellation.
+- `src/components/story/use-story-flight.ts`: the Story panel's open and close flight (growing out of its bubble and back).
 - `src/app/`: routes, including the agent views (`llms.txt`, `llms-full.txt`, `profile.json`,
   `md/…` behind the `.md` rewrites in `next.config.ts`). `/dev/*` is the illustration lab.
 - `src/styles/` and `src/app/globals.css`: the brand tokens and the site's theme.
