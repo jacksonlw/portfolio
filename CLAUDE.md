@@ -32,7 +32,8 @@ The gate a change must pass is `bash .waltz/check`: build, then lint, then typec
   Every sentence comes from Jackson, his resume or the project's own source.
 - `src/components/skills/`: the constellation (`constellation.tsx`), every position on it
   (`layouts.ts`, hand-placed data), its layout math, types and id helpers (`layout.ts`, pure
-  functions), the discs' colours (`disc.ts`) and the intro animation (`intro.ts`).
+  functions), the discs' colours (`disc.ts`), the intro animation (`intro.ts`) and the board's
+  nodes, discs and popover content (`nodes.tsx`).
   `constellation.tsx` is being split along its seams with no behaviour change. A move counts
   twice against the ~300-changed-line goal (lines deleted plus lines added), so cut each split
   to about 150 moved lines.
